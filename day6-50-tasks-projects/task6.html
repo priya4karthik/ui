@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 6 | Multi-Step Wizard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background: #f1f5f9; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; align-items: center; }
+        
+        .wizard-card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: none;
+            overflow: hidden;
+        }
+
+        /* Progress Bar Styling */
+        .progress-container { height: 8px; background: #e2e8f0; border-radius: 0; }
+        .progress-bar { 
+            background: linear-gradient(90deg, #6366f1, #a855f7); 
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .step-content { display: none; padding: 40px; }
+        .step-content.active { display: block; }
+
+        .form-label { font-weight: 600; color: #475569; }
+        .form-control { 
+            padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .form-control:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+
+        .btn-next { background: #6366f1; color: white; border: none; padding: 12px 30px; border-radius: 10px; font-weight: 600; }
+        .btn-prev { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; padding: 12px 30px; border-radius: 10px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="wizard-card">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar" style="width: 33%;"></div>
+                </div>
+
+                <form id="multiStepForm">
+                    <div class="step-content active animate__animated animate__fadeInRight" id="step1">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-circle fa-3x text-primary mb-3"></i>
+                            <h3 class="fw-bold">Personal Details</h3>
+                            <p class="text-muted">Let's start with the basics</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" placeholder="e.g. jdoe2026" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="text-end mt-4">
+                            <button type="button" class="btn btn-next" onclick="nextStep(2)">Next Step <i class="fas fa-arrow-right ms-2"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="step-content animate__animated animate__fadeInRight" id="step2">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-sliders-h fa-3x text-primary mb-3"></i>
+                            <h3 class="fw-bold">Preferences</h3>
+                            <p class="text-muted">Tailor your experience</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notification Frequency</label>
+                            <select class="form-select form-control">
+                                <option>Daily Digest</option>
+                                <option>Weekly Updates</option>
+                                <option>Real-time</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Theme Mode</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check card p-3 flex-fill text-center">
+                                    <input class="form-check-input d-none" type="radio" name="theme" id="light" checked>
+                                    <label class="form-check-label" for="light"><i class="fas fa-sun mb-2 d-block"></i> Light</label>
+                                </div>
+                                <div class="form-check card p-3 flex-fill text-center">
+                                    <input class="form-check-input d-none" type="radio" name="theme" id="dark">
+                                    <label class="form-check-label" for="dark"><i class="fas fa-moon mb-2 d-block"></i> Dark</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-prev" onclick="prevStep(1)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                            <button type="button" class="btn btn-next" onclick="nextStep(3)">Review <i class="fas fa-arrow-right ms-2"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="step-content animate__animated animate__fadeInRight" id="step3">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-rocket fa-3x text-success mb-3"></i>
+                            <h3 class="fw-bold">Ready to Launch</h3>
+                            <p class="text-muted">Review your information and confirm</p>
+                        </div>
+                        <div class="alert alert-info border-0 rounded-4">
+                            <ul class="mb-0 small">
+                                <li>Account verified via secure handshake</li>
+                                <li>Theme preference saved to local cloud</li>
+                                <li>Data encrypted with AES-256</li>
+                            </ul>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-left me-2"></i> Edit</button>
+                            <button type="submit" class="btn btn-success px-5 py-2 rounded-pill fw-bold">Finish Setup</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function nextStep(step) {
+        // 1. Hide current step
+        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+        
+        // 2. Show target step
+        document.getElementById('step' + step).classList.add('active');
+        
+        // 3. Update Progress Bar
+        const progress = (step / 3) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function prevStep(step) {
+        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        
+        const progress = (step / 3) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    document.getElementById('multiStepForm').onsubmit = function(e) {
+        e.preventDefault();
+        alert("Configuration Saved! Moving to Task 7.");
+        location.href = 'task7.html';
+    };
+</script>
+</body>
+</html>

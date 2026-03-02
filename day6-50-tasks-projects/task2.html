@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 | Login Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background-color: #f0f2f5; height: 100vh; display: flex; align-items: center; margin: 0; }
+        .login-card { background: #fff; border-radius: 20px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; }
+        .login-header { font-size: 2.5rem; font-weight: 800; margin-bottom: 40px; color: #1e293b; }
+        .input-group { border-bottom: 2px solid #eee; margin-bottom: 25px; transition: 0.3s; }
+        .input-group:focus-within { border-bottom-color: #6da5db; }
+        .form-control { border: none; padding-left: 10px; background: transparent; }
+        .form-control:focus { box-shadow: none; background: transparent; }
+        .input-group-text { background: none; border: none; color: #adb5bd; }
+        #togglePassword { cursor: pointer; }
+        .login-btn { background: #6da5db; color: white; border: none; padding: 12px 40px; border-radius: 8px; font-weight: 700; width: 100%; transition: 0.3s; }
+        .login-btn:hover { background: #5a91c7; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 login-card animate__animated animate__fadeIn">
+            <div class="row align-items-center">
+                <div class="col-md-5 d-none d-md-block text-center">
+                    <img src="https://img.freepik.com/premium-vector/secure-login-sign-up-concept-illustration-user-use-secure-login-password-protection-website-social-media-account-vector-flat-style_7737-2270.jpg" class="img-fluid" alt="Login">
+                </div>
+                <div class="col-md-7 ps-lg-5">
+                    <h1 class="login-header">Login</h1>
+                    <form id="loginForm" novalidate>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="Password" required>
+                            <span class="input-group-text">
+                                <i class="fas fa-eye" id="togglePassword"></i>
+                            </span>
+                        </div>
+                        <button type="submit" class="login-btn">Log in</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="loginSuccessModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-body text-center p-5">
+                <i class="fas fa-check-circle fa-5x text-success mb-3 animate__animated animate__bounceIn"></i>
+                <h3 class="fw-bold">Login Successful!</h3>
+                <p class="text-muted">Welcome back. Heading to Task 3...</p>
+                <div class="spinner-border text-primary mt-2" role="status"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('loginForm');
+        const passwordField = document.querySelector('#password');
+        const togglePassword = document.querySelector('#togglePassword');
+        
+        // Initialize Bootstrap Modal
+        const successModal = new bootstrap.Modal(document.getElementById('loginSuccessModal'));
+
+        // 1. Password Visibility
+        togglePassword.addEventListener('click', function() {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // 2. Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page refresh
+
+            if (loginForm.checkValidity()) {
+                // SHOW THE MODAL
+                successModal.show();
+
+                // UPDATE SIDEBAR IN DASHBOARD
+                if (window.parent) {
+                    window.parent.postMessage('activateTask3', '*');
+                }
+
+                // REDIRECT AFTER 2 SECONDS
+                setTimeout(() => {
+                    window.location.href = 'task3.html';
+                }, 2000);
+
+            } else {
+                loginForm.classList.add('was-validated');
+            }
+        });
+    });
+</script>
+</body>
+</html>

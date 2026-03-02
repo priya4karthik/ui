@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 9 | Product Search Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f1f5f9; font-family: 'Inter', sans-serif; padding: 50px 0; }
+        
+        /* Search Bar Styling */
+        .filter-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box i {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: #6366f1;
+        }
+        .search-box input {
+            padding-left: 45px; border-radius: 12px;
+            border: 2px solid #e2e8f0; height: 50px;
+            transition: 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Card Styling */
+        .product-card {
+            border: none; border-radius: 15px;
+            transition: 0.4s; background: white;
+            height: 100%; display: flex; flex-direction: column;
+        }
+        .product-card.hidden { display: none; }
+        
+        .img-wrapper { height: 200px; overflow: hidden; border-radius: 15px 15px 0 0; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .badge-cat {
+            font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 1px; color: #6366f1; font-weight: 800;
+        }
+
+        /* Empty State */
+        #noResults { display: none; padding: 50px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="filter-section">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-1">Marketplace Explorer</h2>
+                <p class="text-muted mb-md-0">Filtering 50+ items in real-time</p>
+            </div>
+            <div class="col-md-6">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search by name, category or brand...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4" id="productGrid">
+        <div class="col-md-4 product-item" data-category="electronics">
+            <div class="card product-card shadow-sm">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426ff472b?q=80&w=400" alt="Headphones">
+                </div>
+                <div class="card-body p-4">
+                    <span class="badge-cat">Electronics</span>
+                    <h5 class="fw-bold mt-2 product-title">Studio Headphones</h5>
+                    <p class="text-muted small">Professional grade noise cancellation for creators.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 fw-bold mb-0 text-primary">$199</span>
+                        <button class="btn btn-dark btn-sm rounded-pill px-3">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 product-item" data-category="furniture">
+            <div class="card product-card shadow-sm">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=400" alt="Chair">
+                </div>
+                <div class="card-body p-4">
+                    <span class="badge-cat">Furniture</span>
+                    <h5 class="fw-bold mt-2 product-title">Ergonomic Office Chair</h5>
+                    <p class="text-muted small">Built for comfort during long coding sessions.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 fw-bold mb-0 text-primary">$349</span>
+                        <button class="btn btn-dark btn-sm rounded-pill px-3">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 product-item" data-category="electronics">
+            <div class="card product-card shadow-sm">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?q=80&w=400" alt="Phone">
+                </div>
+                <div class="card-body p-4">
+                    <span class="badge-cat">Electronics</span>
+                    <h5 class="fw-bold mt-2 product-title">Smartphone X100</h5>
+                    <p class="text-muted small">Latest flagship with 5G and OLED display.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 fw-bold mb-0 text-primary">$899</span>
+                        <button class="btn btn-dark btn-sm rounded-pill px-3">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="noResults" class="animate__animated animate__fadeIn">
+        <i class="fas fa-search-minus fa-4x text-muted mb-3"></i>
+        <h4 class="fw-bold">No Products Found</h4>
+        <p class="text-muted">Try searching for "Electronics" or "Chair"</p>
+    </div>
+
+    <div class="mt-5 text-center">
+        <button class="btn btn-primary rounded-pill px-5 py-3 fw-bold" onclick="location.href='task10.html'">
+            Unlock Task 10 <i class="fas fa-lock-open ms-2"></i>
+        </button>
+    </div>
+</div>
+
+
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const productItems = document.querySelectorAll('.product-item');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        let visibleCount = 0;
+
+        productItems.forEach(item => {
+            const title = item.querySelector('.product-title').innerText.toLowerCase();
+            const category = item.getAttribute('data-category').toLowerCase();
+            const description = item.querySelector('.text-muted').innerText.toLowerCase();
+
+            // Match if query is in title, category, OR description
+            if (title.includes(query) || category.includes(query) || description.includes(query)) {
+                item.style.display = 'block';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        // Show/Hide "No Results" message
+        if (visibleCount === 0) {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>
